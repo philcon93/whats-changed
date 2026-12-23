@@ -1,0 +1,287 @@
+/* Wattle and plum: deliberately no party's colours. */
+:root {
+  --ink: #2a1a38;
+  --plum: #492a63;
+  --wattle: #f5b800;
+  --lilac: #eee9f4;
+  --quiet: #65566f;
+  font-family: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  background: var(--wattle);
+  padding: clamp(1.5rem, 5vw, 4rem) max(1.25rem, calc((100vw - 52rem) / 2));
+}
+
+main,
+footer {
+  max-width: 54.5rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.sentence {
+  font-size: clamp(1.75rem, 5.5vw, 3.25rem);
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.sentence input,
+.sentence select {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--plum);
+  background: #fff;
+  border: 0;
+  border-bottom: 4px solid var(--plum);
+  border-radius: 0;
+  padding: 0 0.15em;
+  max-width: 100%;
+}
+
+.sentence input {
+  box-sizing: content-box;
+  text-align: center;
+}
+
+.money {
+  white-space: nowrap;
+}
+
+.note {
+  max-width: 38rem;
+  margin: 1.5rem 0 0;
+  font-size: 1rem;
+}
+
+section {
+  padding: 3rem 0;
+  border-bottom: 2px solid var(--lilac);
+}
+
+section > p,
+section > ul,
+details p {
+  max-width: 40rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.baselines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.baselines legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  color: var(--quiet);
+}
+
+.baselines label {
+  position: relative;
+  cursor: pointer;
+}
+
+.baselines input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.baselines span {
+  display: block;
+  padding: 0.4rem 0.9rem;
+  background: var(--lilac);
+}
+
+.baselines input:checked + span {
+  background: var(--plum);
+  color: #fff;
+}
+
+.result {
+  margin: 1.5rem 0 1rem;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  line-height: 1.3;
+}
+
+.result strong {
+  padding: 0 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+.is-gain strong {
+  background: var(--wattle);
+}
+
+.is-loss strong {
+  background: var(--plum);
+  color: #fff;
+}
+
+.chart {
+  margin: 2rem 0 0;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.gain {
+  fill: var(--wattle);
+}
+
+.loss {
+  fill: var(--plum);
+}
+
+.zero {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.you {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 4 5;
+}
+
+.you-dot {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.slider {
+  width: 100%;
+  margin: 1rem 0 1.5rem;
+  accent-color: var(--plum);
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--quiet);
+}
+
+figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+
+.key::before {
+  content: '';
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.45em;
+}
+
+.key-gain::before {
+  background: var(--wattle);
+}
+
+.key-loss::before {
+  background: var(--plum);
+}
+
+summary {
+  width: fit-content;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.5rem 0 0.5rem 0.75rem;
+  text-align: right;
+  font-weight: 400;
+  border-bottom: 1px solid var(--lilac);
+}
+
+thead th {
+  color: var(--quiet);
+  vertical-align: bottom;
+}
+
+tbody th {
+  padding-left: 0;
+  text-align: left;
+}
+
+.total > * {
+  font-weight: 700;
+}
+
+.sources {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--plum);
+}
+
+section li + li {
+  margin-top: 0.6rem;
+}
+
+.sources li + li {
+  margin-top: 0.2rem;
+}
+
+footer {
+  padding-block: 2rem 4rem;
+  color: var(--quiet);
+  font-size: 1rem;
+}
+
+:focus-visible,
+.baselines input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}

@@ -1,0 +1,21 @@
+{
+  "checkedOn": "2026-12-23",
+  "before": {
+    "name": "July 2022",
+    "general": { "price": 42.5, "threshold": 1457.1, "priceAfter": 6.8 },
+    "concession": { "price": 6.8, "threshold": 244.8, "priceAfter": 0 }
+  },
+  "now": {
+    "name": "2026",
+    "general": { "price": 25, "threshold": 1748.2, "priceAfter": 7.7 },
+    "concession": { "price": 7.7, "threshold": 277.2, "priceAfter": 0 }
+  },
+  "history": {
+    "general": "Labor cut the maximum price to $30 in 2023 and $25 in 2026. It is now frozen at $25 until the end of 2029. The yearly safety net threshold has risen with inflation.",
+    "concession": "The concession price rose with inflation in 2023 and 2024. It is now frozen at $7.70 until the end of 2029. The July 2022 safety net included a cut to the threshold made under the Coalition."
+  },
+  "sources": [
+    { "label": "PBS prices and safety net history", "url": "https://www.pbs.gov.au/info/healthpro/explanatory-notes/front/fee" },
+    { "label": "2026 Act freezing the $25 price", "url": "https://www.legislation.gov.au/C2026A00115/latest/text" }
+  ]
+}

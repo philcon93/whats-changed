@@ -1,0 +1,67 @@
+{
+  "checkedOn": "2026-12-23",
+  "current": {
+    "id": "2026-27",
+    "name": "2026–27 rules",
+    "brackets": [
+      { "over": 18200, "rate": 0.15 },
+      { "over": 45000, "rate": 0.3 },
+      { "over": 135000, "rate": 0.37 },
+      { "over": 190000, "rate": 0.45 }
+    ],
+    "lmito": false,
+    "history": "Labor changed the Stage 3 cuts in 2024, then cut the lowest rate from 16% to 15% from July 2026.",
+    "sources": [
+      { "label": "ATO resident tax rates", "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents" },
+      { "label": "ATO low income tax offset", "url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/tax-offsets-a-m/low-income-tax-offset" }
+    ]
+  },
+  "baselines": [
+    {
+      "id": "2021-22",
+      "name": "2021–22 rules",
+      "brackets": [
+        { "over": 18200, "rate": 0.19 },
+        { "over": 45000, "rate": 0.325 },
+        { "over": 120000, "rate": 0.37 },
+        { "over": 180000, "rate": 0.45 }
+      ],
+      "lmito": true,
+      "history": "The Coalition's last full year. It includes the temporary low and middle income offset, worth up to $1,500 that year. The Coalition set the offset to end in June 2022, and Labor did not extend it.",
+      "sources": [
+        { "label": "ATO resident tax rates", "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents" },
+        { "label": "ATO low and middle income offsets", "url": "https://www.ato.gov.au/forms-and-instructions/low-and-middle-income-earner-tax-offsets" }
+      ]
+    },
+    {
+      "id": "2023-24",
+      "name": "2023–24 rules",
+      "brackets": [
+        { "over": 18200, "rate": 0.19 },
+        { "over": 45000, "rate": 0.325 },
+        { "over": 120000, "rate": 0.37 },
+        { "over": 180000, "rate": 0.45 }
+      ],
+      "lmito": false,
+      "history": "The year before the 2024 tax cuts. The rates were set under the Coalition and stayed in place under Labor. The temporary offset had ended.",
+      "sources": [
+        { "label": "ATO resident tax rates", "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents" }
+      ]
+    },
+    {
+      "id": "original-stage-3",
+      "name": "Original Stage 3 plan",
+      "brackets": [
+        { "over": 18200, "rate": 0.19 },
+        { "over": 45000, "rate": 0.3 },
+        { "over": 200000, "rate": 0.45 }
+      ],
+      "lmito": false,
+      "history": "Passed under the Coalition in 2019 to start in July 2024. Labor replaced it before it took effect, so nobody ever paid tax under these rules.",
+      "sources": [
+        { "label": "2019 Act", "url": "https://www.legislation.gov.au/C2019A00052/asmade/2019-07-05/text/original/pdf" },
+        { "label": "2024 Act that replaced it", "url": "https://www.legislation.gov.au/C2024A00003/asmade/2024-03-05/text/original/pdf" }
+      ]
+    }
+  ]
+}
