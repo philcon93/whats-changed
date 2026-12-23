@@ -24,8 +24,10 @@ who gains and who loses.
 
 - **Every government gets the same rules.** Losses are shown as clearly as gains.
 - **Show the maths.** Every result can be opened up and traced to a source.
-- **Keep answers private.** Everything is calculated in the browser. There is no
-  server, tracking or stored data.
+- **Keep answers private.** Income, scripts, concession card status and results
+  never leave the browser.
+- **Independent.** I am not affiliated with, paid for or approved by the Labor
+  Party.
 
 ## What it leaves out
 
@@ -44,8 +46,25 @@ pnpm dev
 ```
 
 `pnpm test` checks the calculations against published ATO amounts and examples
-worked by hand. It needs a version of Node that can run TypeScript directly, such
+worked by hand, and checks exactly what analytics sends. It needs a version of Node that can run TypeScript directly, such
 as Node 24.
+
+## Analytics and newsletter
+
+Both are off by default. To turn them on, copy `.env.example` to `.env.local` and
+fill in the values.
+
+Analytics sends anonymous events to PostHog: visits, completed calculations,
+sources opened, shares, newsletter clicks and answers to "Did you know about these
+changes before today?". Each event includes the site the visitor came from and a
+random ID that lasts until the page is reloaded. There are no cookies, and nothing
+is sent if the browser signals Do Not Track or Global Privacy Control. The full
+list is in `src/analytics/event.ts`.
+
+In PostHog, also turn on **Discard client IP data** in the project settings.
+
+To see where visitors come from, add a tag to links you post, such as
+`?utm_source=reddit`.
 
 ## How it is made
 
@@ -55,6 +74,8 @@ Built with Vite, React and TypeScript.
 | --- | --- |
 | `src/policies/*.json` | Rates, thresholds, history and sources |
 | `src/calc/` | The calculations and their tests |
+| `src/analytics/` | Every event the site can send, and the code that sends it |
+| `src/Engage.tsx` | The question, share button, newsletter link and About section |
 | `src/IncomeChart.tsx` | The chart of gains and losses by income |
 | `src/App.tsx` | The page |
 

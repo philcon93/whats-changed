@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { track, trackOnce } from './analytics/track'
 import { yearlyScriptCost } from './calc/medicines'
 import { taxBreakdown, type Source } from './calc/tax'
 import { dollars, dollarsAndCents } from './format'
+import { About, Engage } from './Engage'
 import { CHART_MAX, IncomeChart } from './IncomeChart'
 import taxPolicy from './policies/income-tax.json'
 import medicines from './policies/medicines.json'
@@ -29,7 +31,12 @@ function Sources({ items }: { items: Source[] }) {
     <ul className="sources">
       {unique.map((s) => (
         <li key={s.url}>
-          <a href={s.url} target="_blank" rel="noreferrer">
+          <a
+            href={s.url}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => track({ name: 'source_opened', source: s.label })}
+          >
             {s.label}
           </a>
         </li>
@@ -43,6 +50,15 @@ export function App() {
   const [scripts, setScripts] = useState(2)
   const [hasCard, setHasCard] = useState(false)
   const [baselineId, setBaselineId] = useState(taxPolicy.baselines[0].id)
+
+  // Someone has used the calculator once they change an answer and then pause.
+  // Only the fact that it happened is sent, never the answers.
+  const firstAnswers = useRef(`${income}/${scripts}/${hasCard}`)
+  useEffect(() => {
+    if (`${income}/${scripts}/${hasCard}` === firstAnswers.current) return
+    const timer = setTimeout(() => trackOnce({ name: 'calculation_completed' }), 1_500)
+    return () => clearTimeout(timer)
+  }, [income, scripts, hasCard])
 
   const now = taxPolicy.current
   const before = taxPolicy.baselines.find((b) => b.id === baselineId)!
@@ -92,7 +108,7 @@ export function App() {
           a concession card.
         </form>
         <p className="note">
-          Your answers stay in this browser. “Full-price” means a PBS script that costs you the
+          These answers stay in your browser. “Full-price” means a PBS script that costs you the
           maximum: {dollarsAndCents(scriptsNow.price)} today, or{' '}
           {dollarsAndCents(scriptsBefore.price)} in 2022.
         </p>
@@ -211,6 +227,8 @@ export function App() {
           </details>
         </section>
 
+        <Engage />
+
         <section aria-labelledby="limits-heading">
           <h2 id="limits-heading">What this leaves out</h2>
           <ul>
@@ -233,6 +251,8 @@ export function App() {
           </ul>
           <p>It is general information for Australian residents, not tax advice.</p>
         </section>
+
+        <About />
       </main>
 
       <footer>

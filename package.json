@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test src/calc/calc.test.ts"
+    "test": "node --test \"src/**/*.test.ts\""
   },
   "devEngines": {
     "packageManager": {
