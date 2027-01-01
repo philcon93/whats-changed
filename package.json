@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "pnpm typecheck && pnpm build:bundle",
+    "build:bundle": "vite build",
     "preview": "vite preview",
     "lint": "eslint . && stylelint \"**/*.css\"",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"src/**/*.test.ts\"",
     "test:repeat": "guardrails repeat",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build:bundle",
     "prepare": "guardrails install-hooks",
     "changeset": "changeset",
     "version-packages": "changeset version"

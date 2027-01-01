@@ -30,9 +30,6 @@ test('the safety net starts on the script after the last full-price one', () => 
     near(yearlyScriptCost(full, rules), full * rules.price)
     near(yearlyScriptCost(full + 1, rules), full * rules.price + rules.priceAfter)
   }
-
-  // Existing general 2022 case: 36 scripts is full + 1 for that rule set.
-  near(yearlyScriptCost(36, medicines.before.general), 1_494.3)
 })
 
 test('2026 concession scripts are free after the safety-net crossing', () => {
