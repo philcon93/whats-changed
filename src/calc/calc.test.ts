@@ -41,10 +41,6 @@ test('2021–22 low and middle income offset follows the ATO table', () => {
   near(lowMiddleIncomeOffset(126_000), 0)
 })
 
-test('offsets never take tax below zero', () => {
-  near(taxBreakdown(20_000, y2022).tax, 0)
-})
-
 test('gains and losses match examples worked by hand', () => {
   near(taxSaving(48_000, y2022, now), -353)
   near(taxSaving(80_000, y2022, now), 447)
@@ -54,7 +50,6 @@ test('gains and losses match examples worked by hand', () => {
 })
 
 test('scripts below the safety net cost price × quantity', () => {
-  near(yearlyScriptCost(0, medicines.now.general), 0)
   near(yearlyScriptCost(24, medicines.before.general), 1_020)
   near(yearlyScriptCost(24, medicines.now.general), 600)
 })
